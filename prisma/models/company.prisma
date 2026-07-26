@@ -1,0 +1,15 @@
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  email     String
+  phone     String
+  logo      String?  // Stockera le chemin d'accès au fichier (ex: /uploads/logos/logo-123.jpg)
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoices Invoice[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("company")
+}
