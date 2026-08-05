@@ -31,10 +31,6 @@ app.use("/api/company", companyRoutes);
 app.use("/api/products", productsRoutes);
 app.use("/api/invoices", invoicesRoutes);
 
-app.get("/", (req, res) => {
-  res.json({
-    message: "API fonctionne"
-  })
-})
+
 
 export default app
